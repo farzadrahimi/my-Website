@@ -58,7 +58,8 @@ AddType application/manifest+json .webmanifest
   </IfModule>
 </FilesMatch>
 
-# CSS/JS are not hashed; do not mark them immutable.
+# CSS/JS are not hashed. index.html uses ?v= so a new upload is not stuck
+# behind this one-day cache. Bump that query when these files change.
 <FilesMatch "\.(css|js)$">
   <IfModule mod_headers.c>
     Header set Cache-Control "public, max-age=86400, must-revalidate"

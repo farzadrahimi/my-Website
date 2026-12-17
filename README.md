@@ -19,6 +19,8 @@ Open `index.html` in a browser, or serve the folder with any static server. Asse
 
 Upload the whole repository to the document root of `farzadrahimi.ir` (Apache or LiteSpeed with `mod_rewrite` and `mod_headers`). Keep `.htaccess` and `.well-known/security.txt`.
 
+`index.html` loads CSS and JS with a `?v=` query. Apache caches those files for one day, so bump the query in `index.html` whenever `assets/css/main.css` or `assets/js/main.js` changes, then upload `index.html` with them.
+
 GitHub Pages does not apply `.htaccess`. This repo is meant as source; HTTPS redirects and security headers run on the host.
 
 ## License

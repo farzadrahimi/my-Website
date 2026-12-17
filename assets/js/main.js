@@ -2,7 +2,8 @@
  * Site scripts for farzadrahimi.ir
  *
  * Updates the copyright year and starts the hero particle field.
- * tsParticles slim (Matteo Bruni, MIT) is loaded first.
+ * tsParticles slim 4.6.0 (Matteo Bruni, MIT) is loaded first.
+ * https://github.com/tsparticles/tsparticles
  */
 
 "use strict";
@@ -99,6 +100,7 @@ function setCopyrightYear() {
 
 /**
  * Start tsParticles on #hero unless the user prefers reduced motion.
+ * fullScreen is off so the canvas stays inside .hero.
  */
 async function initHeroParticles() {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
