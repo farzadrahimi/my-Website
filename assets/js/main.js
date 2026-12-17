@@ -1,1 +1,130 @@
-document.addEventListener("DOMContentLoaded",function(){new SweetScroll({}),particlesJS("particles-js",{particles:{number:{value:30,density:{enable:!0,value_area:800}},color:{value:"#ffffff"},shape:{type:"polygon",stroke:{width:0,color:"#000000"},polygon:{nb_sides:5},image:{src:"img/github.svg",width:100,height:100}},opacity:{value:.5,random:!1,anim:{enable:!1,speed:1,opacity_min:.1,sync:!1}},size:{value:3,random:!0,anim:{enable:!1,speed:19.18081918081918,size_min:.1,sync:!1}},line_linked:{enable:!0,distance:150,color:"#ffffff",opacity:.4,width:1},move:{enable:!0,speed:4,direction:"none",random:!0,straight:!1,out_mode:"out",bounce:!1,attract:{enable:!1,rotateX:600,rotateY:1200}},nb:80},interactivity:{detect_on:"canvas",events:{onhover:{enable:!1,mode:"grab"},onclick:{enable:!0,mode:"push"},resize:!0},modes:{grab:{distance:400,line_linked:{opacity:1}},bubble:{distance:400,size:40,duration:2,opacity:8,speed:3},repulse:{distance:200,duration:.4},push:{particles_nb:4},remove:{particles_nb:2}}},retina_detect:!0})},!1);
+/**
+ * Site scripts for farzadrahimi.ir
+ *
+ * Updates the copyright year and starts the hero particle field.
+ * tsParticles slim (Matteo Bruni, MIT) is loaded first.
+ */
+
+"use strict";
+
+/** Hero canvas — white pentagons on the blue gradient. */
+const HERO_PARTICLES = {
+  fullScreen: {
+    enable: false,
+  },
+  background: {
+    color: {
+      value: "transparent",
+    },
+  },
+  fpsLimit: 60,
+  detectRetina: true,
+  particles: {
+    number: {
+      value: 30,
+      density: {
+        enable: true,
+        width: 800,
+        height: 800,
+      },
+    },
+    color: {
+      value: "#ffffff",
+    },
+    shape: {
+      type: "polygon",
+      options: {
+        polygon: {
+          sides: 5,
+        },
+      },
+    },
+    opacity: {
+      value: 0.5,
+    },
+    size: {
+      value: {
+        min: 1,
+        max: 3,
+      },
+    },
+    links: {
+      enable: true,
+      distance: 150,
+      color: "#ffffff",
+      opacity: 0.4,
+      width: 1,
+    },
+    move: {
+      enable: true,
+      speed: 4,
+      random: true,
+      outModes: {
+        default: "out",
+      },
+    },
+  },
+  interactivity: {
+    detectsOn: "canvas",
+    events: {
+      onHover: {
+        enable: false,
+      },
+      onClick: {
+        enable: true,
+        mode: "push",
+      },
+      resize: {
+        enable: true,
+      },
+    },
+    modes: {
+      push: {
+        quantity: 4,
+      },
+    },
+  },
+};
+
+/**
+ * Fill #current-year with the visitor's local calendar year.
+ */
+function setCopyrightYear() {
+  const yearEl = document.getElementById("current-year");
+
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+}
+
+/**
+ * Start tsParticles on #hero unless the user prefers reduced motion.
+ */
+async function initHeroParticles() {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduceMotion) {
+    return;
+  }
+
+  const engine = window.tsParticles;
+  const loadSlim = window.loadSlim;
+
+  if (!engine || typeof engine.load !== "function") {
+    return;
+  }
+
+  if (typeof loadSlim === "function") {
+    await loadSlim(engine);
+  }
+
+  await engine.load({
+    id: "hero",
+    options: HERO_PARTICLES,
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  setCopyrightYear();
+  initHeroParticles();
+});

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://farzadrahimi.ir/sitemap.xml

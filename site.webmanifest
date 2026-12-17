@@ -1,0 +1,17 @@
+{
+  "name": "Farzad Rahimi",
+  "short_name": "Farzad Rahimi",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#1488CC",
+  "theme_color": "#1488CC",
+  "icons": [
+    {
+      "src": "assets/img/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}

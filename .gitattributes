@@ -1,2 +1,17 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+* text=auto eol=lf
+
+*.html text
+*.css text
+*.js text
+*.xml text
+*.txt text
+*.md text
+*.json text
+*.webmanifest text
+*.htaccess text
+
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff2 binary
